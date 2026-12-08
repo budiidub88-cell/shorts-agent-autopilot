@@ -1,0 +1,11 @@
+﻿client_secrets.json
+token.json
+tiktok_profile/
+output/*.mp4
+assets/*.mp3
+assets/*.mp4
+*.log
+__pycache__/
+.venv/
+
+fb_config.json
