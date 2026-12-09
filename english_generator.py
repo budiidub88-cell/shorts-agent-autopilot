@@ -13,52 +13,52 @@ os.makedirs(TEMP_DIR, exist_ok=True)
 
 EN_SHORTS_POOL = [
     {
-        "title": "The 2-Second Silence Trick That Makes People Tell the Truth #Shorts",
+        "title": "The 2-Second Silence Trick That Makes People Tell the Truth #Series #Shorts",
         "badge": "DARK PSYCHOLOGY",
-        "hook": "If someone gives you a vague or suspicious answer, do not say a word. Just maintain calm eye contact for two full seconds. Human brains hate awkward silence so much that they will rush to fill the gap—often revealing the exact truth they tried to hide.",
-        "tags": ["psychology", "darkpsychology", "bodylanguage", "facts", "mindset", "shorts"]
+        "hook": "If someone gives you a vague or suspicious answer, do not say a word. Just maintain calm eye contact for two full seconds. Human brains hate awkward silence so much that they will rush to fill the gap—often revealing the exact truth they tried to hide. Subscribe for the next part in this series.",
+        "tags": ["psychology", "darkpsychology", "bodylanguage", "facts", "mindset", "shorts", "subscribe"]
     },
     {
-        "title": "Why Your Brain Deletes Faces Inside Your Dreams #Shorts",
+        "title": "Why Your Brain Deletes Faces Inside Your Dreams #Series #Shorts",
         "badge": "MIND BLOWING",
-        "hook": "Every single face you have ever seen in a dream belongs to a real person you passed in real life. Your brain cannot invent a brand-new human face from scratch—it simply pulls strangers from your subconscious memory archive.",
-        "tags": ["brainfacts", "dreams", "psychology", "science", "didyouknow", "shorts"]
+        "hook": "Every single face you have ever seen in a dream belongs to a real person you passed in real life. Your brain cannot invent a brand-new human face from scratch—it simply pulls strangers from your subconscious memory archive. Subscribe for the next part in this series.",
+        "tags": ["brainfacts", "dreams", "psychology", "science", "didyouknow", "shorts", "subscribe"]
     },
     {
-        "title": "The Terrifying Last Morse Code From SS Ourang Medan #Shorts",
+        "title": "The Terrifying Last Morse Code From SS Ourang Medan #Series #Shorts",
         "badge": "UNSOLVED MYSTERY",
-        "hook": "In 1948, ships in the Strait of Malacca intercepted a chilling Morse code distress signal: All officers including the captain are dead, lying in the chartroom and bridge. Then came two final words: I die. When rescuers boarded, the entire crew was frozen in terror without a single wound.",
-        "tags": ["mystery", "history", "scaryfacts", "unsolved", "truecrime", "shorts"]
+        "hook": "In 1948, ships in the Strait of Malacca intercepted a chilling Morse code distress signal: All officers including the captain are dead, lying in the chartroom and bridge. Then came two final words: I die. When rescuers boarded, the entire crew was frozen in terror without a single wound. Subscribe for the next part in this series.",
+        "tags": ["mystery", "history", "scaryfacts", "unsolved", "truecrime", "shorts", "subscribe"]
     },
     {
-        "title": "Why Time Moves Twice as Fast as You Get Older #Shorts",
+        "title": "Why Time Moves Twice as Fast as You Get Older #Series #Shorts",
         "badge": "NEUROSCIENCE",
-        "hook": "When you were ten years old, one summer felt like forever. Now an entire year vanishes in a blink. Neuroscientists found that as dopamine drops and daily routines repeat, your brain records fewer new memory frames—compressing your perception of time.",
-        "tags": ["neuroscience", "time", "sciencefacts", "psychology", "life", "shorts"]
+        "hook": "When you were ten years old, one summer felt like forever. Now an entire year vanishes in a blink. Neuroscientists found that as dopamine drops and daily routines repeat, your brain records fewer new memory frames—compressing your perception of time. Subscribe for the next part in this series.",
+        "tags": ["neuroscience", "time", "sciencefacts", "psychology", "life", "shorts", "subscribe"]
     },
     {
-        "title": "The Benjamin Franklin Effect: Make Anyone Like You Instantly #Shorts",
+        "title": "The Benjamin Franklin Effect: Make Anyone Like You Instantly #Series #Shorts",
         "badge": "PSYCHOLOGY HACK",
-        "hook": "Want someone who dislikes you to suddenly warm up to you? Do not do them a favor—ask them for a small one instead. To resolve cognitive dissonance, their brain convinces itself they only helped you because they actually like you.",
-        "tags": ["psychologytricks", "socialskills", "persuasion", "charisma", "facts", "shorts"]
+        "hook": "Want someone who dislikes you to suddenly warm up to you? Do not do them a favor—ask them for a small one instead. To resolve cognitive dissonance, their brain convinces itself they only helped you because they actually like you. Subscribe for the next part in this series.",
+        "tags": ["psychologytricks", "socialskills", "persuasion", "charisma", "facts", "shorts", "subscribe"]
     },
     {
-        "title": "What Happens to Your Body 10 Seconds in Deep Space #Shorts",
+        "title": "What Happens to Your Body 10 Seconds in Deep Space #Series #Shorts",
         "badge": "SPACE FACTS",
-        "hook": "Contrary to Hollywood movies, you would not explode in outer space. Within ten seconds, the moisture on your tongue would boil away, oxygen would rush out of your bloodstream, and you would lose consciousness in under fifteen seconds.",
-        "tags": ["space", "astronomy", "science", "universe", "facts", "shorts"]
+        "hook": "Contrary to Hollywood movies, you would not explode in outer space. Within ten seconds, the moisture on your tongue would boil away, oxygen would rush out of your bloodstream, and you would lose consciousness in under fifteen seconds. Subscribe for the next part in this series.",
+        "tags": ["space", "astronomy", "science", "universe", "facts", "shorts", "subscribe"]
     },
     {
-        "title": "Why You Forget What You Walked Into a Room For #Shorts",
+        "title": "Why You Forget What You Walked Into a Room For #Series #Shorts",
         "badge": "BRAIN GLITCH",
-        "hook": "Walking into a room and instantly forgetting why is not bad memory?it is the doorway effect. Your brain treats passing through a threshold as a new event and archives the previous goal.",
-        "tags": ["brainfacts", "psychology", "memory", "sciencefacts", "didyouknow", "shorts"]
+        "hook": "Walking into a room and instantly forgetting why is not bad memory - it is the doorway effect. Your brain treats passing through a threshold as a new event and archives the previous goal. Subscribe for the next part in this series.",
+        "tags": ["brainfacts", "psychology", "memory", "sciencefacts", "didyouknow", "shorts", "subscribe"]
     },
     {
-        "title": "The Spot on Your Eye That Is Completely Blind #Shorts",
+        "title": "The Spot on Your Eye That Is Completely Blind #Series #Shorts",
         "badge": "OPTIC ILLUSION",
-        "hook": "Every eye has a blind spot where the optic nerve connects, yet you never see a hole in your vision. Your brain secretly paints over the missing patch using surrounding textures.",
-        "tags": ["vision", "science", "humanbody", "facts", "illusion", "shorts"]
+        "hook": "Every eye has a blind spot where the optic nerve connects, yet you never see a hole in your vision. Your brain secretly paints over the missing patch using surrounding textures. Subscribe for the next part in this series.",
+        "tags": ["vision", "science", "humanbody", "facts", "illusion", "shorts", "subscribe"]
     }
 ]
 EN_LANDSCAPE_POOL = [

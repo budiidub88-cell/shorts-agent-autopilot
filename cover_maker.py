@@ -86,6 +86,8 @@ def generate_short_cover(video_path: str, title: str, badge_text: str = "WAJIB T
     draw.rectangle([240, 1160, 840, 1170], fill=(250, 204, 21))
     sub_font = _get_font(46)
     draw.text((540, 1230), "SIMAK SAMPAI HABIS!", font=sub_font, fill=(226, 232, 240), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
+    sub_cta_font = _get_font(40)
+    draw.text((540, 1300), "SUBSCRIBE FOR MORE SERIES", font=sub_cta_font, fill=(250, 204, 21), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
 
     img.save(cover_jpg, "JPEG", quality=95)
 
@@ -97,12 +99,39 @@ def generate_short_cover(video_path: str, title: str, badge_text: str = "WAJIB T
         ], text=True).strip()
         fps = probe_fps if "/" in probe_fps else "30/1"
 
+        total_dur = 15.0
+        try:
+            dur_out = subprocess.check_output([
+                "ffprobe", "-v", "error", "-show_entries", "format=duration",
+                "-of", "default=noprint_wrappers=1:nokey=1", video_path
+            ], text=True).strip()
+            total_dur = max(4.0, float(dur_out))
+        except Exception:
+            pass
+        sub_start = max(0.0, total_dur - 3.5)
+
+        font_file = ""
+        for fp in ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", r"C:\Windows\Fonts\arialbd.ttf"]:
+            if os.path.exists(fp):
+                font_file = fp.replace("\\", "/").replace(":", "\\:")
+                break
+        font_opt = f"fontfile='{font_file}':" if font_file else ""
+
+        sub_filter = (
+            f"drawbox=x=140:y=1470:w=800:h=92:color=black@0.72:t=fill:enable='gte(t,{sub_start:.2f})',"
+            f"drawtext={font_opt}text='SUBSCRIBE FOR MORE DAILY FACTS':fontcolor=0xFACC15:fontsize=40:"
+            f"x=(w-text_w)/2:y=1496:box=0:enable='gte(t,{sub_start:.2f})'"
+        )
+
         cmd = [
             "ffmpeg", "-y",
             "-loop", "1", "-t", "0.15", "-r", fps, "-i", cover_jpg,
             "-f", "lavfi", "-t", "0.15", "-i", "anullsrc=r=44100:cl=stereo",
             "-i", video_path,
-            "-filter_complex", "[0:v]scale=1080:1920,setsar=1[cv];[2:v]scale=1080:1920,setsar=1[mv];[cv][1:a][mv][2:a]concat=n=2:v=1:a=1[outv][outa]",
+            "-filter_complex",
+            f"[0:v]scale=1080:1920,setsar=1[cv];"
+            f"[2:v]scale=1080:1920,setsar=1,{sub_filter}[mv];"
+            f"[cv][1:a][mv][2:a]concat=n=2:v=1:a=1[outv][outa]",
             "-map", "[outv]", "-map", "[outa]",
             "-c:v", "libx264", "-preset", "fast", "-crf", "24", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
