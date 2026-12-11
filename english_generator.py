@@ -139,10 +139,10 @@ def build_en_short(prefix="en_short"):
     c1, _ = random.choice([((30, 58, 138), (56, 189, 248)), ((127, 29, 29), (250, 204, 21)), ((88, 28, 135), (232, 121, 249))])
     for r in range(750, 40, -35):
         draw.ellipse([540 - r, 960 - r*1.3, 540 + r, 960 + r*1.3], fill=(c1[0], c1[1], c1[2], int(34*(1-r/750))))
-    lines = textwrap.wrap(re.sub(r'#\w+', '', topic["title"]).upper(), width=18)[:4]
-    f_main = _font(84)
+    lines = textwrap.wrap(re.sub(r'#\w+', '', topic["title"]).upper(), width=12)[:3]
+    f_main = _font(132)
     for i, ln in enumerate(lines):
-        draw.text((540, 820 + i*105), ln, font=f_main, fill=(255,255,255) if i else (250,204,21), anchor="mm", stroke_width=6, stroke_fill=(0,0,0))
+        draw.text((540, 760 + i*148), ln, font=f_main, fill=(255,255,255) if i else (250,204,21), anchor="mm", stroke_width=10, stroke_fill=(0,0,0))
     img.save(bg_p, "JPEG", quality=92)
 
     subprocess.run([
