@@ -20,7 +20,7 @@ def _extract_hook_words(title: str) -> str:
     clean = re.sub(r'#\w+', '', title or '').strip()
     clean = re.sub(r'[^\w\s?!]', '', clean).strip()
     words = clean.split()
-    return " ".join(words[:6]).upper() if words else "FAKTA MENGEJUTKAN!"
+    return " ".join(words[:4]).upper() if words else "FAKTA MENGEJUTKAN!"
 
 def generate_short_cover(video_path: str, title: str, badge_text: str = "WAJIB TAHU!") -> str:
     """
@@ -47,7 +47,7 @@ def generate_short_cover(video_path: str, title: str, badge_text: str = "WAJIB T
     else:
         img = Image.new("RGB", (1080, 1920), (18, 24, 38))
 
-    # 2. Tingkatkan saturasi & ketajaman, lalu beri vignette gelap agar teks sangat kontras
+    # 2. Tingkatkan saturasi & ketajaman, lalu beri overlay gelap agar teks sangat kontras
     img = ImageEnhance.Color(img).enhance(1.30)
     img = ImageEnhance.Contrast(img).enhance(1.18)
     img = img.filter(ImageFilter.SHARPEN)
@@ -55,39 +55,39 @@ def generate_short_cover(video_path: str, title: str, badge_text: str = "WAJIB T
     overlay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     draw_ov = ImageDraw.Draw(overlay)
     # Gelapkan area tengah (safe zone cover Shorts/TikTok)
-    draw_ov.rectangle([0, 460, 1080, 1460], fill=(8, 12, 22, 155))
+    draw_ov.rectangle([0, 440, 1080, 1480], fill=(8, 12, 22, 175))
     img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
 
     draw = ImageDraw.Draw(img)
 
-    # 3. Gambar pita label merah mencolok di bagian atas safe zone
-    badge_font = _get_font(60)
-    bw, bh = 500, 92
-    bx, by = (1080 - bw) // 2, 532
-    draw.rounded_rectangle([bx, by, bx + bw, by + bh], radius=18, fill=(220, 38, 38))
+    # 3. Gambar pita label merah besar di bagian atas safe zone
+    badge_font = _get_font(76)
+    bw, bh = 580, 112
+    bx, by = (1080 - bw) // 2, 490
+    draw.rounded_rectangle([bx, by, bx + bw, by + bh], radius=22, fill=(220, 38, 38))
     draw.text((1080 // 2, by + bh // 2), badge_text.upper(), font=badge_font, fill=(255, 255, 255), anchor="mm")
 
-    # 4. Gambar teks hook utama (kuning-putih dengan outline hitam tebal)
+    # 4. Gambar teks hook utama berukuran besar (kuning-putih dengan outline hitam tebal)
     hook = _extract_hook_words(title)
-    lines = textwrap.wrap(hook, width=12)[:3]
-    main_font = _get_font(116)
-    start_y = 715
-    line_gap = 138
+    lines = textwrap.wrap(hook, width=10)[:3]
+    main_font = _get_font(148)
+    start_y = 700
+    line_gap = 162
 
     for idx, line in enumerate(lines):
         y = start_y + idx * line_gap
         color = (250, 204, 21) if idx == 0 else (255, 255, 255)
         draw.text(
             (540, y), line, font=main_font, fill=color,
-            anchor="mm", stroke_width=9, stroke_fill=(0, 0, 0)
+            anchor="mm", stroke_width=11, stroke_fill=(0, 0, 0)
         )
 
-    # 5. Garis aksen & CTA bawah lebih besar agar mudah dibaca di grid Shorts
-    draw.rectangle([200, 1155, 880, 1167], fill=(250, 204, 21))
-    sub_font = _get_font(56)
-    draw.text((540, 1230), "SIMAK SAMPAI HABIS!", font=sub_font, fill=(226, 232, 240), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
-    sub_cta_font = _get_font(52)
-    draw.text((540, 1308), "SUBSCRIBE FOR MORE SERIES", font=sub_cta_font, fill=(250, 204, 21), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
+    # 5. Garis aksen & CTA bawah berukuran besar agar jelas di grid Shorts
+    draw.rectangle([160, 1210, 920, 1224], fill=(250, 204, 21))
+    sub_font = _get_font(72)
+    draw.text((540, 1295), "SIMAK SAMPAI HABIS!", font=sub_font, fill=(255, 255, 255), anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
+    sub_cta_font = _get_font(64)
+    draw.text((540, 1385), "SUBSCRIBE FOR MORE SERIES", font=sub_cta_font, fill=(250, 204, 21), anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
 
     img.save(cover_jpg, "JPEG", quality=95)
 
@@ -118,9 +118,9 @@ def generate_short_cover(video_path: str, title: str, badge_text: str = "WAJIB T
         font_opt = f"fontfile='{font_file}':" if font_file else ""
 
         sub_filter = (
-            f"drawbox=x=90:y=1464:w=900:h=106:color=black@0.78:t=fill:enable='gte(t,{sub_start:.2f})',"
-            f"drawtext={font_opt}text='SUBSCRIBE FOR MORE DAILY FACTS':fontcolor=0xFACC15:fontsize=52:"
-            f"x=(w-text_w)/2:y=1491:box=0:enable='gte(t,{sub_start:.2f})'"
+            f"drawbox=x=50:y=1450:w=980:h=126:color=black@0.82:t=fill:enable='gte(t,{sub_start:.2f})',"
+            f"drawtext={font_opt}text='SUBSCRIBE FOR MORE DAILY FACTS':fontcolor=0xFACC15:fontsize=66:"
+            f"x=(w-text_w)/2:y=1480:box=0:enable='gte(t,{sub_start:.2f})'"
         )
 
         cmd = [
