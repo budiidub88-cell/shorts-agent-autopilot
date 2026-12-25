@@ -1,5 +1,5 @@
 import os
-﻿import http.server, json, os, re, subprocess
+import http.server, json, os, re, subprocess
 from datetime import datetime
 from urllib.parse import unquote
 

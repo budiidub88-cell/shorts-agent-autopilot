@@ -9,3 +9,7 @@ __pycache__/
 .venv/
 
 fb_config.json
+output/*_cover.jpg
+temp_en/
+uploads.json.bak
+online_url.txt
