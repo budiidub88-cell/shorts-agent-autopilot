@@ -29,7 +29,7 @@ if (-not $healthy) {
             try { Stop-Process -Id $_.ProcessId -Force -ErrorAction Stop } catch {}
         }
     Start-Sleep -Seconds 2
-    Start-Process -FilePath "python" -ArgumentList "monitor.py" -WorkingDirectory $RootDir -WindowStyle Hidden
+    Start-Process -FilePath "C:\Users\Budi Yuniharto\AppData\Local\Python\pythoncore-3.14-64\python.exe" -ArgumentList "monitor.py" -WorkingDirectory $RootDir -WindowStyle Hidden
     Start-Sleep -Seconds 4
 
     try {
@@ -78,3 +78,4 @@ foreach ($credFile in @("client_secrets.json", "token.json")) {
     }
 }
 Write-RepairLog "OK: health-check selesai (dashboard 200, uploads.json normal)."
+
